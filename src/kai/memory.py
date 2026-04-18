@@ -1159,7 +1159,7 @@ def get_stats(*, user_id: str) -> MemoryStats:
         # bucket so a regression in extraction (forgetting to stamp the
         # version) shows up rather than silently merging into other
         # counts. Bucket key is the value itself.
-        pv = m.metadata.get("prompt_version", "")
+        pv = str(m.metadata.get("prompt_version", ""))
         by_prompt_version[pv] = by_prompt_version.get(pv, 0) + 1
 
         # confidence: the schema enforces [0.5, 1.0], but a bad row

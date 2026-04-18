@@ -615,7 +615,7 @@ def _store_facts(
             "source": "extracted",
             "confidence": fact.get("confidence"),
             "session_id": session_id or "",
-            "prompt_version": _EXTRACTION_PROMPT_VERSION,
+            "prompt_version": str(_EXTRACTION_PROMPT_VERSION),
         }
         # confirmation_quote is only present on confirmed_action facts
         # by the time _validate_facts has run.
